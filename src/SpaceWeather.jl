@@ -6,9 +6,10 @@ using SpaceDataModel: getdata, getmeta, times, coords, units
 include("utils.jl")
 include("gfz.jl"); using .GFZ: GFZ
 include("kyoto.jl"); using .Kyoto: Kyoto
+include("donki.jl"); using .DONKI: DONKI
 
 export getdata, getmeta, times, coords, units
-export GFZ, Kyoto
+export GFZ, Kyoto, DONKI
 export Kp, ap, Ap, SN, F107, F107adj, Hp30, ap30, Hp60, ap60
 export Dst, SYMH, ASYH, AE, AL, AU
 
