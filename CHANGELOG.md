@@ -7,6 +7,8 @@
 - **Breaking**: GFZ replaces Celestrak. Use `ap` for the former three-hourly `Ap`. Uppercase `Ap` now gives daily means. Index times mark interval starts and the end date is exclusive.
 - **Breaking**: `xrsa` and `xrsb` are removed; use `getdata(GOES.XRS[id = 16]["xrsb_flux"], t0, t1)`.
 
+## [0.2.1]
+
 ### Changed
 
 - GOES instruments are `SpaceDataModel.Registry` objects. Select datasets with `XRS[id = 16]`
@@ -17,4 +19,4 @@
 
 ### Changed
 
-- **Breaking**: Replace `goesr_xrs` with `GEOS.XRS`
+- **Breaking**: Replace `goesr_xrs` with `GOES.XRS`
