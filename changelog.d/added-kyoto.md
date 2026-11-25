@@ -1,0 +1,1 @@
+- Dst, ASY/SYM and AE indices from the WDC for Geomagnetism, Kyoto: `Dst`, `SYMH`, `ASYH`, `AE`, `AL`, `AU`; all variables in `Kyoto.DST`, `Kyoto.ASY_SYM`, `Kyoto.AE_INDICES`.

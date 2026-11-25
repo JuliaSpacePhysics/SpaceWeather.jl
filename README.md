@@ -1,6 +1,6 @@
 # SpaceWeather
 
-Geomagnetic and solar indices from GFZ. For GOES data, see [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl).
+Geomagnetic and solar indices from GFZ and Kyoto. For GOES data, see [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl).
 
 ```julia
 using SpaceWeather, Dates
@@ -31,6 +31,29 @@ times(sn)[keep], parent(sn)[keep]
 ```
 
 - GFZ revises preliminary values in place. Save the input file or the extracted series with the retrieval date for reproduction. `update = true` forces a fresh copy.
+
+### Kyoto indices: Dst, ASY/SYM, AE
+
+From the [WDC for Geomagnetism, Kyoto](https://wdc.kugi.kyoto-u.ac.jp/), via its HAPI server:
+
+| Source | Variables (nT) | Cadence | Since |
+|---|---|---|---|
+| `Kyoto.DST` | `Dst` | 1 h | 1957 |
+| `Kyoto.ASY_SYM` | `SYM-H`, `ASY-H`, `SYM-D`, `ASY-D` | 1 min | 1981 |
+| `Kyoto.AE_INDICES` | `AE`, `AL`, `AU`, `AO` | 1 min | 1975 |
+
+Each also has `status`. Exported shorthands: `Dst`, `SYMH`, `ASYH`, `AE`, `AL`, `AU` (e.g. `SYMH == Kyoto.ASY_SYM["SYM-H"]`).
+1-minute values are centered on their timestamp, unlike the interval starts of the other indices.
+
+```julia
+d = getdata(Kyoto.DST, "2024-05-10", "2024-05-13")
+d["Dst"][parent(d["status"]) .>= 1]   # drop real-time values
+```
+
+- One continuous series holding each interval's best version; `status` (`Int8`) is 2 final, 1 provisional, 0 real-time (quicklook). Real-time values are unverified.
+- Real-time Dst reaches the last hour; AE and ASY/SYM lag by weeks (Kyoto's real-time SYM-H plots are not served as data). ASY/SYM is provisional throughout.
+- AE is real-time from 2021 on, so the filter above drops those years.
+- Cached per year (Dst) or month (1-minute indices). A file is re-downloaded when a request reaches its real-time values or intervals not yet published (at most hourly, Kyoto's update rate), or its provisional values (at most weekly); final values are kept, so a recalculation is read only with `getdata(...; update = true)`, which forces a download.
 
 ## References
 
