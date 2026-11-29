@@ -60,12 +60,6 @@ function _stale_archive(f, path, t0, t1, fetched)
     return any(c -> eltype(c) == Bool && !all(view(c, rows)), values(cols))
 end
 
-function _archive_path(f, t0, t1, update)
-    update === false || return localize(f.url; update)
-    path = localize(f.url)
-    return localize(f.url; update = fetched -> _stale_archive(f, path, t0, t1, fetched))
-end
-
 function _load(f::IndexFile, t0, t1; update)
     recent = nothing
     if t1 > now(UTC) - RECENT
@@ -81,7 +75,8 @@ function _load(f::IndexFile, t0, t1; update)
             t1 = min(t1, first(rt))
         end
     end
-    path = _archive_path(f, t0, t1, update)
+    policy = update === false ? (path, fetched) -> _stale_archive(f, path, t0, t1, fetched) : update
+    path = localize(f.url; update = policy)
     ft, fc = _parsed(f.parse, path)
     t, cols = _slice(ft, fc, _searchrange(ft, t0, t1))
     isnothing(recent) && return t, cols
