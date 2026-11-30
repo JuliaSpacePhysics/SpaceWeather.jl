@@ -5,7 +5,7 @@
 ### Changed
 
 - **Breaking**: GFZ replaces Celestrak. Use `ap` for the former three-hourly `Ap`. Uppercase `Ap` now gives daily means. Index times mark interval starts and the end date is exclusive.
-- **Breaking**: `xrsa` and `xrsb` are removed; use `getdata(GOES.XRS[id = 16]["xrsb_flux"], t0, t1)`.
+- **Breaking**: GOES data (`GOES`, `xrsa`, `xrsb`) and the `nomissing` re-export are removed; use [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl), e.g. `getdata(XRS[satellite = 16]["xrsb_flux"], t0, t1)`.
 
 ## [0.2.1]
 

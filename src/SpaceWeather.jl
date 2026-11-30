@@ -1,16 +1,13 @@
 module SpaceWeather
 
 using Dates
-using NCDatasets: nomissing
-export nomissing
 using SpaceDataModel: getdata, getmeta, available, times, coords, units
 
 include("utils.jl")
 include("gfz.jl"); using .GFZ: GFZ
-include("goesr.jl"); using .GOES
 
 export getdata, getmeta, available, times, coords, units
-export GFZ, GOES
+export GFZ
 export Kp, ap, Ap, SN, F107, F107adj, Hp30, ap30, Hp60, ap60
 
 const Kp = GFZ.KP["Kp"]

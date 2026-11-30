@@ -1,6 +1,6 @@
 # SpaceWeather
 
-Geomagnetic and solar indices from GFZ and satellite observations from GOES.
+Geomagnetic and solar indices from GFZ. For GOES data, see [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl).
 
 ```julia
 using SpaceWeather, Dates
@@ -31,17 +31,9 @@ times(sn)[keep], parent(sn)[keep]
 
 - GFZ revises preliminary values in place. Save the input file or the extracted series with the retrieval date for reproduction. `update = true` forces a fresh copy.
 
-## Geostationary Operational Environmental Satellites (GOES)
-
-```julia
-using SpaceWeather.GOES
-getdata(XRS[id = 16], Date(2020, 6, 1), Date(2020, 6, 3))["xrsa_flux"]
-```
-
 ## References
 
 - [NOAA / NWS Space Weather Prediction Center](https://www.swpc.noaa.gov/)
 - [SWx TREC Space Weather Data Portal](https://lasp.colorado.edu/space-weather-portal/) for viewing observations from the Sun to Earth
 - [pyspaceweather](https://github.com/st-bender/pyspaceweather) and [pysatSpaceWeather](https://github.com/pysat/pysatSpaceWeather) for space weather indices in Python
 - [SpaceIndices.jl](https://github.com/JuliaSpace/SpaceIndices.jl) for Celestrak, JB2008 and Hpo indices
-- [GOES-R Space Weather Examples](https://cires-stp.github.io/goesr-spwx-examples/index.html)

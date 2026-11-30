@@ -17,5 +17,5 @@ Kp("2024-05-10", "2024-05-13")
 ```
 
 ```@autodocs
-Modules = [SpaceWeather, SpaceWeather.GFZ, SpaceWeather.GOES]
+Modules = [SpaceWeather, SpaceWeather.GFZ]
 ```

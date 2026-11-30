@@ -48,12 +48,3 @@ end
         end
     end
 end
-
-@testset "GOES-R data" begin
-    using SpaceWeather.GOES
-    @test_throws ArgumentError MAG[id = 15]
-
-    # A midnight endpoint is exclusive
-    @test length(getdata(MAG[]["b_total"], Date(2020, 6, 1), Date(2020, 6, 2))) == 1440
-    @test length(getdata(MAG[id = 16]["b_total"], Date(2020, 6, 1), Date(2020, 6, 3))) == 2880
-end
