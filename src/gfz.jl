@@ -1,7 +1,7 @@
 module GFZ
 using Dates
 using SpaceDataModel: SpaceDataModel, AbstractDataset, DataVariable, localize
-using ..SpaceWeather: _attrs, _parsed, _searchrange, _slice
+using ..SpaceWeather: _attrs, _parsed, _provenance, _searchrange, _slice
 
 export KP, DAILY, HP30, HP60
 
@@ -83,8 +83,9 @@ end
 
 function SpaceDataModel.getdata(f::IndexFile, t0::DateTime, t1::DateTime; update = false)
     t, columns = _load(f, t0, t1; update)
+    provenance = _provenance(f.metadata)
     return Dict{String, DataVariable}(
-        name => DataVariable(columns[name]; time = t, name, metadata = merge(f.metadata, attrs))
+        name => DataVariable(columns[name]; time = t, name, metadata = merge(provenance, attrs))
             for (name, attrs) in f.variables
     )
 end

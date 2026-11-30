@@ -31,9 +31,12 @@ end
             start = floor(now(UTC), Day) - Day(1)
             old = DateTime(2020)  # far outside the revision window
             write(recent, join([row(start, 2), row(start + Hour(3), -1)], "\n"))  # -1: unpublished padding
-            ds = IndexFile("fixture", "file://$archive", GFZ.KP.parse; recent = "file://$recent", variables = GFZ.KP.variables)
+            ds = IndexFile("fixture", "file://$archive", GFZ.KP.parse; recent = "file://$recent", variables = GFZ.KP.variables,
+                metadata = (; doi = "10.0/fixture", cadence = "PT3H"))
             kp(t0, t1; kw...) = parent(ds["Kp"](t0, t1; kw...))
             @test kp(start, start + Day(1)) == [2]  # archive never fetched
+            meta = getmeta(ds["Kp"](start, start + Day(1)))
+            @test meta["doi"] == "10.0/fixture" && !haskey(meta, "cadence")  # provenance only
             write(archive, join([row(old, 1), row(start - Hour(3), 1), row(start, 1)], "\n"))
             @test kp(start - Hour(3), start + Day(1)) == [1, 2]  # recent wins the overlap
 

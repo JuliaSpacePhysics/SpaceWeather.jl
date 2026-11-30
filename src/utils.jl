@@ -19,3 +19,7 @@ function _parsed(parse, path)
         parsed
     end
 end
+
+# Dataset metadata its variables carry. The rest (`title`, `cadence`, …) would be wrong for a variable derived from them.
+const PROVENANCE = ("source", "references", "doi", "license", "acknowledgment")
+_provenance(meta) = filter(kv -> first(kv) in PROVENANCE, meta)

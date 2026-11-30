@@ -10,6 +10,7 @@ times(k), parent(k)
 ```
 
 Index timestamps are UTC interval starts. The end date is exclusive.
+Variables carry the dataset's provenance (`source`, `doi`, `license`, …); `getmeta(dataset)` has the rest, e.g. cadence.
 
 | Cadence | GFZ indices |
 |---|---|
