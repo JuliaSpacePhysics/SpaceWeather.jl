@@ -1,11 +1,20 @@
 # Changelog
 
-## Unreleased
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- Kyoto indices: `Dst`, `SYMH`, `ASYH`, `AE`, `AL`, `AU`; all variables in `Kyoto.DST`, `Kyoto.ASY_SYM`, `Kyoto.AE_INDICES`.
+- GFZ indices: `SN`, `F107`, `F107adj`, `Hp30`, `ap30`, `Hp60`, `ap60`.
+- `DONKI`: NASA CCMC event catalogs (flares, CMEs, geomagnetic storms, interplanetary shocks, …), linked cause to effect.
 
 ### Changed
 
-- **Breaking**: GFZ replaces Celestrak. Use `ap` for the former three-hourly `Ap`. Uppercase `Ap` now gives daily means. Index times mark interval starts and the end date is exclusive.
-- **Breaking**: GOES data (`GOES`, `xrsa`, `xrsb`) and the `nomissing` re-export are removed; use [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl), e.g. `getdata(XRS[satellite = 16]["xrsb_flux"], t0, t1)`.
+- **Breaking**: `Kp` and `Ap` come from GFZ; `celestrak` is removed. The three-hourly `Ap` is now `ap`; `Ap` is the daily mean. Times are interval starts, and the end date is exclusive.
+
+### Removed
+
+- **Breaking**: GOES data (`GOES`, `xrsa`, `xrsb`) moved to [GOESData.jl](https://github.com/JuliaSpacePhysics/GOESData.jl), e.g. `getdata(XRS[satellite = 16]["xrsb_flux"], t0, t1)`. The `nomissing` re-export is gone.
 
 ## [0.2.1]
 

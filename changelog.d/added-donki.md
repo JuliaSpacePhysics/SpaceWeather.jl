@@ -1,1 +1,0 @@
-- `DONKI`: NASA CCMC DONKI event catalogs (flares, CMEs, geomagnetic storms, interplanetary shocks, …).
