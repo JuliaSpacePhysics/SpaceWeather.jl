@@ -1,12 +1,12 @@
 module SpaceWeather
 
 using Dates
-using SpaceDataModel: getdata, getmeta, available, times, coords, units
+using SpaceDataModel: getdata, getmeta, times, coords, units
 
 include("utils.jl")
 include("gfz.jl"); using .GFZ: GFZ
 
-export getdata, getmeta, available, times, coords, units
+export getdata, getmeta, times, coords, units
 export GFZ
 export Kp, ap, Ap, SN, F107, F107adj, Hp30, ap30, Hp60, ap60
 

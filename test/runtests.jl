@@ -16,8 +16,6 @@ end
     @test times(k) == DateTime(2024, 5, 10):Hour(3):DateTime(2024, 5, 11, 21) && maximum(k) == 9
     test_dataset(GFZ.KP, "Kp", DateTime(2024, 5, 10), DateTime(2024, 5, 12); empty = (DateTime(1900), DateTime(1901)))
     @test startswith(getmeta(GFZ.KP)["header"], "PURPOSE:")
-    # Availability is per variable: F10.7 starts in 1947, Ap in 1932
-    @test isempty(available(F107, "1932-01-01", "1932-01-02")) && !isempty(available(Ap, "1932-01-01", "1932-01-02"))
 
     # The nowcast file continues the archive on its grid
     t = times(Kp(now(UTC) - Day(40), now(UTC)))

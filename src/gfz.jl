@@ -1,7 +1,7 @@
 module GFZ
 using Dates
-using SpaceDataModel: SpaceDataModel, AbstractDataset, DataVariable, Product, getdata, localize, times
-using ..SpaceWeather: _attrs, _parsed, _searchrange
+using SpaceDataModel: SpaceDataModel, AbstractDataset, DataVariable, localize
+using ..SpaceWeather: _attrs, _parsed, _searchrange, _slice
 
 export KP, DAILY, HP30, HP60
 
@@ -9,7 +9,7 @@ const BASE_URL = "https://kp.gfz.de/app/files"
 
 # One GFZ series: the full record in a file rewritten in place, and a nowcast file `recent` of its last `RECENT`,
 # which supplies those values so recent requests skip the large download.
-# float measurements with NaN for missing, and `Bool` flags, false while the row's values are preliminary.
+# Variables are float measurements with NaN for missing, and `Bool` flags, false while the row's values are preliminary.
 struct IndexFile{F} <: AbstractDataset
     name::String
     url::String
@@ -28,7 +28,6 @@ const RECENT = Day(28)
 const REVISION = Day(60)
 
 Base.keys(f::IndexFile) = sort!(collect(keys(f.variables)))
-Base.getindex(f::IndexFile, key::Symbol) = f[String(key)]
 function SpaceDataModel.getmeta(f::IndexFile)
     meta = copy(f.metadata)
     # The nowcast repeats the full series' `#` header and is the smaller download.
@@ -47,8 +46,6 @@ function SpaceDataModel.getmeta(f::IndexFile)
 end
 SpaceDataModel.name(f::IndexFile) = f.name
 Base.show(io::IO, f::IndexFile) = print(io, f.name, " ", keys(f))
-
-_slice(t, cols, idx) = (t[idx], Dict(k => v[idx] for (k, v) in cols))
 
 # Whether the archive cached at `path`, downloaded at `fetched`, may hold stale values in `[t0, t1)`.
 function _stale_archive(f, path, t0, t1, fetched)
@@ -93,14 +90,6 @@ function SpaceDataModel.getdata(f::IndexFile, t0::DateTime, t1::DateTime; update
 end
 
 _measured(cols, i) = any(c -> eltype(c) <: AbstractFloat && !isnan(c[i]), cols)
-
-function _available(vars)
-    t = times(first(vars))
-    return t[filter(i -> _measured(vars, i), eachindex(t))]
-end
-
-SpaceDataModel.available(f::IndexFile, t0, t1; kw...) = _available(collect(values(getdata(f, t0, t1; kw...))))
-SpaceDataModel.available(p::Product{<:IndexFile}, t0, t1; kw...) = _available([getdata(p, t0, t1; kw...)])
 
 _missing(x, fill) = x == fill ? NaN : x
 
